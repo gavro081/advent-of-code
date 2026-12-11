@@ -13,7 +13,7 @@ class Part1 {
 }
 
 class Part2 {
-    public static long solve(ArrayList<String> inputs){
+    public static long solve(ArrayList<String> inputs) {
         long ans = 0;
         return ans;
     }
@@ -27,11 +27,17 @@ public class DayX {
         Scanner sc = new Scanner(file);
 
         ArrayList<String> inputs = new ArrayList<>();
-        while (sc.hasNextLine()){
+        while (sc.hasNextLine()) {
             inputs.add(sc.nextLine());
         }
 
-        System.out.println("part1: " + Part1.solve(inputs));
-        System.out.println("part2: " + Part2.solve(inputs));
+        long t0 = System.nanoTime();
+        long p1 = Part1.solve(inputs);
+        long t1 = System.nanoTime();
+        long p2 = Part2.solve(inputs);
+        long t2 = System.nanoTime();
+
+        System.out.printf("part1: %d (%.2f ms)%n", p1, (t1 - t0) / 1e6);
+        System.out.printf("part2: %d (%.2f ms)%n", p2, (t2 - t1) / 1e6);
     }
 }
